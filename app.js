@@ -260,10 +260,11 @@ function openData(){
   const g = store.get('gh', {repo:'gondalaprasad/fii-tracker-data', token:''});
   view = null;
   show('Your data', db ? `${stocks.length} stocks loaded${db.demo ? ' (sample)' : ''}` : 'Nothing loaded',
-    `<div class="field"><label for="repo">Private repository</label><input class="input" id="repo" value="${esc(g?.repo || 'gondalaprasad/fii-tracker-data')}" autocapitalize="off" spellcheck="false"></div>
-     <div class="field"><label for="token">GitHub fine-grained token (read-only, that repo only)</label><input class="input" id="token" type="password" autocomplete="off" placeholder="${g?.token ? 'Saved on this device' : 'github_pat_…'}"></div>
-     <div class="group"><button class="btn" data-act="save">Save and sync</button><button class="btn outline" data-act="forget">Forget token</button></div>
-     <p class="muted">The token stays in this browser and is sent only to api.github.com.</p>
+    `${g?.token ? `<div class="card" style="padding:14px"><b class="up">✓ GitHub token saved on this device</b><p class="muted">${esc(g.repo)} · no need to enter it again</p><div class="group" style="margin-top:10px"><button class="btn" data-act="syncnow">Sync now</button><button class="btn outline" data-act="forget">Change token</button></div></div>`
+     : `<div class="field"><label for="repo">Private repository</label><input class="input" id="repo" value="${esc(g?.repo || 'gondalaprasad/fii-tracker-data')}" autocapitalize="off" spellcheck="false"></div>
+     <div class="field"><label for="token">GitHub read-only token (not the Upstox one)</label><input class="input" id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+     <div class="group"><button class="btn" data-act="save">Save and sync</button></div>
+     <p class="muted">Needed once per browser. It stays here and is sent only to api.github.com.</p>`}
      <div class="field"><label for="file">Or load tracker.json</label><input class="input" id="file" type="file" accept=".json,application/json" style="padding:6px"></div>
      <div class="group"><button class="btn outline" data-act="demo">Sample data</button><button class="btn outline" data-act="clear">Remove saved data</button></div>`);
 }
@@ -305,7 +306,8 @@ document.addEventListener('click', async e => {
   else if (d.act === 'data') openData();
   else if (d.act === 'theme') setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
   else if (d.act === 'demo') {demo(); dlg().close(); toast('Showing sample data.')}
-  else if (d.act === 'save') {const old = store.get('gh', {}), repo = $('#repo').value.trim(), token = $('#token').value.trim() || old?.token; if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) {toast('Enter owner/repo and a token.'); return} store.set('gh', {repo, token}); dlg().close(); await sync()}
+  else if (d.act === 'save') {const old = store.get('gh', {}), repo = $('#repo').value.trim(), token = $('#token').value.trim() || old?.token; if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) {toast('Enter owner/repo and a token.'); return} store.set('gh', {repo, token}); navigator.storage?.persist?.().catch(() => {}); dlg().close(); await sync()}
+  else if (d.act === 'syncnow') {dlg().close(); await sync()}
   else if (d.act === 'forget') {store.set('gh', null); openData(); toast('Token removed from this device.')}
   else if (d.act === 'clear') {await idb('readwrite', s => s.delete('data')).catch(() => {}); db = null; stocks = []; $('#stamp').textContent = 'No data loaded'; dlg().close(); render(); toast('Saved data removed.')}
 });
