@@ -5,30 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#10231f">
-<title>Flow Ledger — FII &amp; DII tracker</title>
+<title>Flow Ledger — FII &amp; DII analytics</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="mark" aria-hidden="true"></span>Flow Ledger</div>
-  <div id="stamp" class="stamp"></div>
+<header class="bar">
+  <div class="wrap head">
+    <div><h1>Flow Ledger</h1><p id="stamp" class="muted">No data loaded</p></div>
+    <div class="group" style="flex-wrap:nowrap">
+      <button class="btn outline icon" data-act="theme" aria-label="Switch light or dark theme">◐</button>
+      <button class="btn" data-act="data">Data</button>
+    </div>
+  </div>
+  <div class="wrap filters" id="filters"></div>
 </header>
-<nav class="tabs" aria-label="Sections">
-  <button data-tab="flows">Flows</button>
-  <button data-tab="stocks">Stocks</button>
-  <button data-tab="sectors">Sectors</button>
-  <button data-tab="watch">Watch</button>
-  <button data-tab="data">Data</button>
-</nav>
-<div id="banner" class="banner" hidden></div>
-<main id="view" tabindex="-1"></main>
-<dialog id="sheet"></dialog>
+<main class="wrap" id="view"></main>
+<dialog id="dlg"></dialog>
+<div id="tip" role="tooltip" hidden></div>
 <div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
